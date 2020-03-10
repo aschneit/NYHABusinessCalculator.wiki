@@ -1,13 +1,17 @@
 ---------
 
 view/static_pages/root.html.erb
-`<main id="root"></main>`
+```
+<main id="root"></main>
+```
 ------
 
 controllers/static_pages_controller.rb
-`class StaticPagesController < ApplicationController`
-  `def root; end`
-`end`
+```
+class StaticPagesController < ApplicationController
+  def root; end
+end
+```
 
 -------
 routes.rb
@@ -20,78 +24,79 @@ routes.rb
 ----------
 webpack.config.js
 ```
-`````const path = require('path');`````
+const path = require('path');
 
-`````module.exports = {`````
-  `````mode: 'development',`````
-  `````context: __dirname,`````
-  `````entry: './frontend/test-project.jsx',`````
-  `````output: {`````
-    `````path: path.resolve(__dirname, 'app', 'assets', 'javascripts'),`````
-    `````filename: 'bundle.js'`````
-  `````},`````
-  `````module: {`````
-    `````rules: [`````
-      `````{`````
-        `````test: /\.jsx?$/,`````
-        `````exclude: /(node_modules)/,`````
-        `````use: {`````
-          `````loader: 'babel-loader',`````
-          `````query: {`````
-            `````presets: ['@babel/env', '@babel/react']`````
-          `````}`````
-        `````},`````
-      `````}`````
-    `````]`````
-  `````},`````
-  `````devtool: 'source-map',`````
-  `````resolve: {`````
-    `````extensions: [".js", ".jsx", "*"]`````
-  `````}`````
-`````};`````
+module.exports = {
+  mode: 'development',
+  context: __dirname,
+  entry: './frontend/test-project.jsx',
+  output: {
+    path: path.resolve(__dirname, 'app', 'assets', 'javascripts'),
+    filename: 'bundle.js'
+  },
+  module: {
+    rules: [
+      {
+        test: /\.jsx?$/,
+        exclude: /(node_modules)/,
+        use: {
+          loader: 'babel-loader',
+          query: {
+            presets: ['@babel/env', '@babel/react']
+          }
+        },
+      }
+    ]
+  },
+  devtool: 'source-map',
+  resolve: {
+    extensions: [".js", ".jsx", "*"]
+  }
+};
 ```
 ---------
 frontend folder with entry file test-project.jsx
+```
+import React from "react";
+import ReactDOM from "react-dom";
+import Root from "./components/root";
 
-`import React from "react";`
-`import ReactDOM from "react-dom";`
-`import Root from "./components/root";`
-
-`document.addEventListener("DOMContentLoaded", () => {`
-  `const root = document.getElementById("root");`
-  `ReactDOM.render(<Root />, root);`
-`});`
+document.addEventListener("DOMContentLoaded", () => {
+  const root = document.getElementById("root");
+  ReactDOM.render(<Root />, root);
+});
+```
 
 ----------
 
 root.jsx
+```
+import React from "react";
+import { HashRouter, Route } from "react-router-dom";
+import App from "./App";
 
-`import React from "react";`
-`import { HashRouter, Route } from "react-router-dom";`
-`import App from "./App";`
+const Root = () => (
+  <HashRouter>
+    <Route path="/" component={App}/>
+  </HashRouter>
+);
 
-`const Root = () => (`
-  `<HashRouter>`
-    `<Route path="/" component={App}/>`
-  `</HashRouter>`
-`);`
-
-`export default Root;`
-
+export default Root;
+```
 -------
 
 App.jsx
+```
+import React from "react";
 
-`import React from "react";`
+const App = () => (
+  <div>
+    <h1>Hello World</h1>
+  </div>
+);
 
-`const App = () => (`
-  `<div>`
-    `<h1>Hello World</h1>`
-  `</div>`
-`);`
-
-`export default App;`
-
+export default App;
+```
 ------
 
 `rails g model <modelname singular> <attribute:type> <attribute:type>`
