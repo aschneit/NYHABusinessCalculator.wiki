@@ -19,6 +19,7 @@ routes.rb
 
 ----------
 webpack.config.js
+```
 `````const path = require('path');`````
 
 `````module.exports = {`````
@@ -48,7 +49,7 @@ webpack.config.js
     `````extensions: [".js", ".jsx", "*"]`````
   `````}`````
 `````};`````
-
+```
 ---------
 frontend folder with entry file test-project.jsx
 
