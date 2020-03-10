@@ -1,3 +1,5 @@
+---------
+
 view/static_pages/root.html.erb
 `<main id="root"></main>`
 ------
@@ -17,35 +19,35 @@ routes.rb
 
 ----------
 webpack.config.js
-`const path = require('path');`
+`````const path = require('path');`````
 
-`module.exports = {`
-  `mode: 'development',`
-  `context: __dirname,`
-  `entry: './frontend/test-project.jsx',`
-  `output: {`
-    `path: path.resolve(__dirname, 'app', 'assets', 'javascripts'),`
-    `filename: 'bundle.js'`
-  `},`
-  `module: {`
-    `rules: [`
-      `{`
-        `test: /\.jsx?$/,`
-        `exclude: /(node_modules)/,`
-        `use: {`
-          `loader: 'babel-loader',`
-          `query: {`
-            `presets: ['@babel/env', '@babel/react']`
-          `}`
-        `},`
-      `}`
-    `]`
-  `},`
-  `devtool: 'source-map',`
-  `resolve: {`
-    `extensions: [".js", ".jsx", "*"]`
-  `}`
-`};`
+`````module.exports = {`````
+  `````mode: 'development',`````
+  `````context: __dirname,`````
+  `````entry: './frontend/test-project.jsx',`````
+  `````output: {`````
+    `````path: path.resolve(__dirname, 'app', 'assets', 'javascripts'),`````
+    `````filename: 'bundle.js'`````
+  `````},`````
+  `````module: {`````
+    `````rules: [`````
+      `````{`````
+        `````test: /\.jsx?$/,`````
+        `````exclude: /(node_modules)/,`````
+        `````use: {`````
+          `````loader: 'babel-loader',`````
+          `````query: {`````
+            `````presets: ['@babel/env', '@babel/react']`````
+          `````}`````
+        `````},`````
+      `````}`````
+    `````]`````
+  `````},`````
+  `````devtool: 'source-map',`````
+  `````resolve: {`````
+    `````extensions: [".js", ".jsx", "*"]`````
+  `````}`````
+`````};`````
 
 ---------
 frontend folder with entry file test-project.jsx
