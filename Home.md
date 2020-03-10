@@ -19,7 +19,7 @@ routes.rb
 
 ----------
 `npm init -y`
-`npm install -s @babel/core @babel/preset-env @babel/preset-react babel-loader react react-dom webpack webpack-cli`
+`npm install -s @babel/core @babel/preset-env @babel/preset-react babel-loader react react-dom react-router-dom webpack webpack-cli`
 
 ----------
 webpack.config.js
